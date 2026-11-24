@@ -193,7 +193,7 @@ We thank the teams who collected and annotated the datasets listed in the benchm
 
 ## Citation
 
-If you use MICS-Bench in your research, please cite our paper.
+If you find this code useful, please reference in your paper:
 
 ```bibtex
 @article{wang2026micsbench,
