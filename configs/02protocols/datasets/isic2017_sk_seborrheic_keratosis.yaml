@@ -1,0 +1,20 @@
+dataset: isic2017_sk
+task: seborrheic_keratosis
+schema: configs/01schemas/isic2017_sk.yaml
+manifest: canonical/manifests/isic2017_sk.jsonl
+target:
+  label_rule: label == 1
+  prediction_type: binary_region
+query_selection:
+  level: patient_id
+  split_role: query
+  slice_source: valid_slices
+  exclude_quality_flags:
+  - error
+support_selection:
+  level: patient_id
+  split_role: support
+  slice_source: valid_slices
+  exclude_quality_flags:
+  - error
+  - suspicious_foreground

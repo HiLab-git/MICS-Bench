@@ -1,0 +1,65 @@
+quality_control:
+  large_foreground_ratio: 0.6
+  warning_foreground_ratio: 0.8
+  suspicious_foreground_ratio: 0.9
+  exclude_suspicious_foreground: false
+
+valid_slice:
+  axis: z
+  min_foreground_pixels: 100
+  combine: any
+
+derived_labels:
+  whole_tumor:
+    rule: label in [1, 2, 3]
+
+  tumor_core:
+    rule: label in [2, 3]
+
+  enhancing_tumor:
+    rule: label == 3
+
+image_channels:
+  canonical_order: [FLAIR, T1w, T1Gd, T2w]
+  pseudo_rgb:
+    name: flair_t1gd_t2w
+    indices: [0, 2, 3]
+    names: [FLAIR, T1Gd, T2w]
+
+
+schema_level: volume
+modality: MR
+
+canonical:
+  image_format: nii.gz
+  label_format: nii.gz
+  label_dtype: uint8
+  do_resize: false
+  do_crop: false
+  keep_affine: true
+  keep_native_spacing: true
+  image_root: canonical/images/msd_brain_tumor
+  label_root: canonical/labels/msd_brain_tumor
+  metadata_csv: canonical/metadata/msd_brain_tumor.csv
+  manifest_jsonl: canonical/manifests/msd_brain_tumor.jsonl
+
+valid_region:
+  min_foreground_pixels: 100
+  min_foreground_ratio: 0.0
+
+dataset_name: msd_brain_tumor
+
+canonical_labels:
+  0: background
+  1: edema
+  2: non_enhancing_tumor
+  3: enhancing_tumor
+
+label_mapping:
+  0: 0
+  1: 1
+  2: 2
+  3: 3
+
+dimension: 4D
+raw_schema: configs/00_raw_schema/msd_brain_tumor_raw.yaml

@@ -1,0 +1,23 @@
+dataset_name: duke_DME_fluid_1
+raw_dataset_root: null
+raw_image_dir: 00raw/OCT/2015_BOE_Chiu
+raw_label_dir: 00raw/OCT/2015_BOE_Chiu
+raw_image_format: null
+raw_label_format: null
+raw_file_naming_pattern: Subject_*.mat
+raw_patient_id_rule: case_id
+raw_case_id_rule: filename_stem
+raw_image_id_rule: filename_stem
+raw_dimension_convention: HWZ
+raw_modality_or_channel_info: {}
+known_raw_data_issues:
+  - manualFluid1 contains per-region positive instance IDs and NaN background; canonical conversion binarizes finite positive values.
+raw:
+  img_root: 00raw/OCT/2015_BOE_Chiu
+  lab_root: 00raw/OCT/2015_BOE_Chiu
+  image_glob: Subject_*.mat
+  label_glob: Subject_*.mat
+  mat_image_key: images
+  mat_label_key: manualFluid1
+  mat_dimension_order: HWZ
+  source_kind: original_mat_volume

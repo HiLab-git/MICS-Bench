@@ -1,0 +1,35 @@
+quality_control:
+  large_foreground_ratio: 0.6
+  warning_foreground_ratio: 0.8
+  suspicious_foreground_ratio: 0.9
+  exclude_suspicious_foreground: false
+valid_slice:
+  axis: z
+  min_foreground_pixels: 100
+  combine: any
+derived_labels:
+  liver:
+    rule: label == 1
+modality: CT
+canonical:
+  image_format: nii.gz
+  label_format: nii.gz
+  label_dtype: uint8
+  do_resize: false
+  do_crop: false
+  image_root: canonical/images/msd_liver
+  label_root: canonical/labels/msd_liver
+  metadata_csv: canonical/metadata/msd_liver.csv
+  manifest_jsonl: canonical/manifests/msd_liver.jsonl
+valid_region:
+  min_foreground_pixels: 100
+  min_foreground_ratio: 0.0
+dataset_name: msd_liver
+canonical_labels:
+  0: background
+  1: liver
+label_mapping:
+  0: 0
+  1: 1
+dimension: 3D
+raw_schema: configs/00_raw_schema/msd_liver_raw.yaml

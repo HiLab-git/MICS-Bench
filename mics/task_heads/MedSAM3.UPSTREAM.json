@@ -1,0 +1,8 @@
+{
+  "repository": "https://github.com/Joey-S-Liu/MedSAM3",
+  "commit": "84f43118b5b67b50abad81d7c946681ebb97dcda",
+  "source_directory": "MedSAM3",
+  "source_changes": "Unmodified files from the upstream snapshot, limited to inference dependencies",
+  "adapter_repository": "https://huggingface.co/lal-Joey/MedSAM3_v1",
+  "adapter_filename": "best_lora_weights.pt"
+}

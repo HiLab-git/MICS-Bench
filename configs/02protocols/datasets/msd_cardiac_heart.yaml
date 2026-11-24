@@ -1,0 +1,20 @@
+dataset: msd_cardiac
+task: heart
+schema: configs/01schemas/msd_cardiac.yaml
+manifest: canonical/manifests/msd_cardiac.jsonl
+target:
+  label_rule: label == 1
+  prediction_type: binary_region
+query_selection:
+  level: patient_id
+  split_role: query
+  slice_source: valid_slices
+  exclude_quality_flags:
+  - error
+support_selection:
+  level: patient_id
+  split_role: support
+  slice_source: valid_slices
+  exclude_quality_flags:
+  - error
+  - suspicious_foreground

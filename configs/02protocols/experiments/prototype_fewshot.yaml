@@ -1,0 +1,13 @@
+experiment_name: prototype_fewshot
+models: [dinov2]
+model:
+  task_head: tf_seg
+  device: cuda:0
+shots: [3, 5]
+seeds: [42]
+support_pool_size: 5
+runtime_transform: configs/02protocols/runtime_transforms/runtime_baseline.yaml
+evaluation:
+  metrics: [dice, assd, hd95]
+datasets:
+  - config: configs/02protocols/datasets/shenzhen_lung.yaml

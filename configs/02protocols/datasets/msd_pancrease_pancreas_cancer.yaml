@@ -1,0 +1,20 @@
+dataset: msd_pancrease
+task: pancreas_cancer
+schema: configs/01schemas/msd_pancrease.yaml
+manifest: canonical/manifests/msd_pancrease.jsonl
+target:
+  label_rule: label == 2
+  prediction_type: binary_region
+query_selection:
+  level: patient_id
+  split_role: query
+  slice_source: valid_slices
+  exclude_quality_flags:
+  - error
+support_selection:
+  level: patient_id
+  split_role: support
+  slice_source: valid_slices
+  exclude_quality_flags:
+  - error
+  - suspicious_foreground

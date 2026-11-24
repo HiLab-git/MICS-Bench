@@ -1,0 +1,98 @@
+quality_control:
+  large_foreground_ratio: 0.6
+  warning_foreground_ratio: 0.8
+  suspicious_foreground_ratio: 0.9
+  exclude_suspicious_foreground: false
+valid_slice:
+  axis: z
+  min_foreground_pixels: 100
+  combine: any
+derived_labels:
+  liver:
+    rule: label == 1
+  spleen:
+    rule: label == 2
+  left_kidney:
+    rule: label == 3
+  right_kidney:
+    rule: label == 4
+  stomach:
+    rule: label == 5
+  gallbladder:
+    rule: label == 6
+  esophagus:
+    rule: label == 7
+  pancreas:
+    rule: label == 8
+  duodenum:
+    rule: label == 9
+  colon:
+    rule: label == 10
+  intestine:
+    rule: label == 11
+  adrenal:
+    rule: label == 12
+  rectum:
+    rule: label == 13
+  bladder:
+    rule: label == 14
+  head_of_femur_l:
+    rule: label == 15
+  head_of_femur_r:
+    rule: label == 16
+schema_level: volume
+modality: CT
+canonical:
+  image_format: nii.gz
+  label_format: nii.gz
+  label_dtype: uint8
+  do_resize: false
+  do_crop: false
+  keep_affine: true
+  keep_native_spacing: true
+  image_root: canonical/images/word
+  label_root: canonical/labels/word
+  metadata_csv: canonical/metadata/word.csv
+  manifest_jsonl: canonical/manifests/word.jsonl
+valid_region:
+  min_foreground_pixels: 100
+  min_foreground_ratio: 0.0
+dataset_name: word
+canonical_labels:
+  0: background
+  1: liver
+  2: spleen
+  3: left_kidney
+  4: right_kidney
+  5: stomach
+  6: gallbladder
+  7: esophagus
+  8: pancreas
+  9: duodenum
+  10: colon
+  11: intestine
+  12: adrenal
+  13: rectum
+  14: bladder
+  15: head_of_femur_l
+  16: head_of_femur_r
+label_mapping:
+  0: 0
+  1: 1
+  2: 2
+  3: 3
+  4: 4
+  5: 5
+  6: 6
+  7: 7
+  8: 8
+  9: 9
+  10: 10
+  11: 11
+  12: 12
+  13: 13
+  14: 14
+  15: 15
+  16: 16
+dimension: 3D
+raw_schema: configs/00_raw_schema/word_raw.yaml

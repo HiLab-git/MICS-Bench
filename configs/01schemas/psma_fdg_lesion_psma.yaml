@@ -1,0 +1,39 @@
+quality_control:
+  large_foreground_ratio: 0.6
+  warning_foreground_ratio: 0.8
+  suspicious_foreground_ratio: 0.9
+  exclude_suspicious_foreground: false
+valid_slice:
+  axis: z
+  min_foreground_pixels: 100
+  combine: any
+derived_labels:
+  tumor:
+    rule: label == 1
+schema_level: volume
+modality: pet
+canonical:
+  image_format: nii.gz
+  label_format: nii.gz
+  label_dtype: uint8
+  do_resize: false
+  do_crop: false
+  keep_affine: true
+  keep_native_spacing: true
+  image_root: canonical/images/psma_fdg_lesion_psma
+  label_root: canonical/labels/psma_fdg_lesion_psma
+  metadata_csv: canonical/metadata/psma_fdg_lesion_psma.csv
+  manifest_jsonl: canonical/manifests/psma_fdg_lesion_psma.jsonl
+valid_region:
+  min_foreground_pixels: 100
+  min_foreground_ratio: 0.0
+dataset_name: psma_fdg_lesion_psma
+deprecated: false
+canonical_labels:
+  0: background
+  1: tumor
+label_mapping:
+  0: 0
+  1: 1
+dimension: 3D
+raw_schema: configs/00_raw_schema/psma_fdg_lesion_psma_raw.yaml

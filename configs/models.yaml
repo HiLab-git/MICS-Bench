@@ -1,0 +1,2 @@
+# Relative paths start at the directory containing this file.
+root: ../checkpoints

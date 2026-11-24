@@ -1,0 +1,20 @@
+runtime_transform:
+  normalization: modality_preprocess
+  intensity_preprocess: configs/02protocols/intensity_preprocess.yaml
+  inverse_transform_required: true
+  letterbox:
+    enabled: true
+    target: auto
+    pad_value: min
+    align: center
+
+  stability_setting: s_shift
+
+  query_transform:
+    type: identity
+
+  support_transform:
+    type: translation
+    dx_ratio: -0.1
+    dy_ratio: -0.1
+    keep_canvas_size: true

@@ -1,0 +1,35 @@
+{
+  "dataset": "duke_DME",
+  "seed": 42,
+  "split_level": "patient_id",
+  "strategy": "patient_level_random",
+  "source_manifest": "canonical/manifests/duke_DME.jsonl",
+  "source_manifest_hash": "",
+  "train_patients": [],
+  "val_patients": [],
+  "test_patients": [],
+  "support_pool_patients": [
+    "2",
+    "3",
+    "5",
+    "7",
+    "8"
+  ],
+  "query_pool_patients": [
+    "1",
+    "10",
+    "4",
+    "6",
+    "9"
+  ],
+  "excluded_patients": [],
+  "patient_id_source": "case_id",
+  "leakage_check": {
+    "passed": true,
+    "overlaps": [],
+    "pool_sizes": {
+      "support": 5,
+      "query": 5
+    }
+  }
+}

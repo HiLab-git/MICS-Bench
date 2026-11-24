@@ -1,0 +1,35 @@
+quality_control:
+  large_foreground_ratio: 0.6
+  warning_foreground_ratio: 0.8
+  suspicious_foreground_ratio: 0.9
+  exclude_suspicious_foreground: false
+valid_slice:
+  axis: z
+  min_foreground_pixels: 100
+  combine: any
+derived_labels:
+  multiple_fluids:
+    rule: label == 1
+modality: OCT
+canonical:
+  image_format: tif
+  label_format: tif
+  label_dtype: uint8
+  do_resize: false
+  do_crop: false
+  image_root: canonical/images/retouch
+  label_root: canonical/labels/retouch
+  metadata_csv: canonical/metadata/retouch.csv
+  manifest_jsonl: canonical/manifests/retouch.jsonl
+valid_region:
+  min_foreground_pixels: 100
+  min_foreground_ratio: 0.0
+dataset_name: retouch
+canonical_labels:
+  0: background
+  1: multiple_fluids
+label_mapping:
+  0: 0
+  1: 1
+dimension: 2D
+raw_schema: configs/00_raw_schema/retouch_raw.yaml

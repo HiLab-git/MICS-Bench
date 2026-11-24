@@ -1,0 +1,17 @@
+dataset_name: retouch
+raw_dataset_root: null
+raw_image_dir: 00raw/oct_retouch/image
+raw_label_dir: 00raw/oct_retouch/label
+raw_image_format: null
+raw_label_format: null
+raw_file_naming_pattern: null
+raw_patient_id_rule: case_id
+raw_case_id_rule: filename_stem
+raw_image_id_rule: filename_stem
+raw_dimension_convention: null
+raw_modality_or_channel_info: {}
+known_raw_data_issues: []
+raw:
+  img_root: 00raw/oct_retouch/image
+  lab_root: 00raw/oct_retouch/label
+  file_demo: null

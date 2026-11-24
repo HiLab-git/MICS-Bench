@@ -1,0 +1,18 @@
+runtime_transform:
+  normalization: modality_preprocess
+  intensity_preprocess: configs/02protocols/intensity_preprocess.yaml
+  inverse_transform_required: true
+  letterbox:
+    enabled: true
+    target: auto
+    pad_value: min
+    align: center
+
+  stability_setting: s_blur_1.0
+
+  query_transform:
+    type: identity
+
+  support_transform:
+    type: gaussian_blur
+    sigma: 1.0

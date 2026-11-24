@@ -1,0 +1,52 @@
+quality_control:
+  large_foreground_ratio: 0.6
+  warning_foreground_ratio: 0.8
+  suspicious_foreground_ratio: 0.9
+  exclude_suspicious_foreground: false
+valid_slice:
+  axis: z
+  min_foreground_pixels: 100
+  combine: any
+derived_labels:
+  peripheral_zone:
+    rule: label == 1
+  transition_zone:
+    rule: label == 2
+  whole_prostate:
+    rule: label in [1, 2]
+
+image_channels:
+  canonical_order: [T2, ADC]
+  pseudo_rgb:
+    name: t2_adc_t2
+    indices: [0, 1, 0]
+    names: [T2, ADC, T2]    
+
+schema_level: volume
+modality: MR
+canonical:
+  image_format: nii.gz
+  label_format: nii.gz
+  label_dtype: uint8
+  do_resize: false
+  do_crop: false
+  keep_affine: true
+  keep_native_spacing: true
+  image_root: canonical/images/msd_prostate
+  label_root: canonical/labels/msd_prostate
+  metadata_csv: canonical/metadata/msd_prostate.csv
+  manifest_jsonl: canonical/manifests/msd_prostate.jsonl
+valid_region:
+  min_foreground_pixels: 100
+  min_foreground_ratio: 0.0
+dataset_name: msd_prostate
+canonical_labels:
+  0: background
+  1: peripheral_zone
+  2: transition_zone
+label_mapping:
+  0: 0
+  1: 1
+  2: 2
+dimension: 4D
+raw_schema: configs/00_raw_schema/msd_prostate_raw.yaml

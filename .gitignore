@@ -1,0 +1,17 @@
+/.vscode/
+/checkpoints
+/data
+/outputs/
+/third_party/
+/configs/paths.yaml
+.venv/
+__pycache__/
+.pytest_cache/
+.ipynb_checkpoints/
+*.py[cod]
+*.pt
+*.pth
+*.bin
+*.safetensors
+*.ckpt
+/configs/03splits/**/seed_0.json

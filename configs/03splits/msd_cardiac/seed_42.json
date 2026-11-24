@@ -1,0 +1,45 @@
+{
+  "dataset": "msd_cardiac",
+  "seed": 42,
+  "split_level": "patient_id",
+  "strategy": "patient_level_random",
+  "source_manifest": "canonical/manifests/msd_cardiac.jsonl",
+  "source_manifest_hash": "",
+  "train_patients": [],
+  "val_patients": [],
+  "test_patients": [],
+  "support_pool_patients": [
+    "17",
+    "18",
+    "22",
+    "3",
+    "9"
+  ],
+  "query_pool_patients": [
+    "10",
+    "11",
+    "14",
+    "16",
+    "19",
+    "20",
+    "21",
+    "23",
+    "24",
+    "26",
+    "29",
+    "30",
+    "4",
+    "5",
+    "7"
+  ],
+  "excluded_patients": [],
+  "patient_id_source": "case_id",
+  "leakage_check": {
+    "passed": true,
+    "overlaps": [],
+    "pool_sizes": {
+      "support": 5,
+      "query": 15
+    }
+  }
+}

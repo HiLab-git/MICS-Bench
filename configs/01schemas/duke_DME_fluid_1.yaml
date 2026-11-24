@@ -1,0 +1,38 @@
+quality_control:
+  large_foreground_ratio: 0.6
+  warning_foreground_ratio: 0.8
+  suspicious_foreground_ratio: 0.9
+  exclude_suspicious_foreground: false
+valid_slice:
+  axis: z
+  min_foreground_pixels: 100
+  combine: any
+derived_labels:
+  fluid:
+    rule: label == 1
+schema_level: volume
+modality: OCT
+canonical:
+  image_format: nii.gz
+  label_format: nii.gz
+  label_dtype: uint8
+  do_resize: false
+  do_crop: false
+  keep_affine: false
+  keep_native_spacing: false
+  image_root: canonical/images/duke_DME_fluid_1
+  label_root: canonical/labels/duke_DME_fluid_1
+  metadata_csv: canonical/metadata/duke_DME_fluid_1.csv
+  manifest_jsonl: canonical/manifests/duke_DME_fluid_1.jsonl
+valid_region:
+  min_foreground_pixels: 100
+  min_foreground_ratio: 0.0
+dataset_name: duke_DME_fluid_1
+canonical_labels:
+  0: background
+  1: fluid
+label_mapping:
+  0: 0
+  1: 1
+dimension: 3D
+raw_schema: configs/00_raw_schema/duke_DME_fluid_1_raw.yaml

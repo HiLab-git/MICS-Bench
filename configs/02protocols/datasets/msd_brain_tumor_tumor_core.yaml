@@ -1,0 +1,23 @@
+dataset: msd_brain_tumor
+task: tumor_core
+schema: configs/01schemas/msd_brain_tumor.yaml
+manifest: canonical/manifests/msd_brain_tumor.jsonl
+target:
+  label_rule: label in [2, 3]
+  prediction_type: binary_region
+input_channels:
+  indices: [0, 2, 3]
+  names: [FLAIR, T1Gd, T2w]
+query_selection:
+  level: patient_id
+  split_role: query
+  slice_source: valid_slices
+  exclude_quality_flags:
+  - error
+support_selection:
+  level: patient_id
+  split_role: support
+  slice_source: valid_slices
+  exclude_quality_flags:
+  - error
+  - suspicious_foreground

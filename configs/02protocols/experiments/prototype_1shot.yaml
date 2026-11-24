@@ -1,0 +1,75 @@
+experiment_name: prototype_1shot
+models: [vit, deit, dino, dinov2, dinov3, sam3, raddino, clip, biomedclip, siglip, siglip2, medsiglip, blip, blip2, sam, medsam, sam2, medsam2]
+model:
+  task_head: tf_seg
+  device: cuda:0
+shots: [1]
+seeds: [42]
+support_pool_size: 5
+runtime_transform: configs/02protocols/runtime_transforms/runtime_baseline.yaml
+evaluation:
+  metrics: [dice, assd, hd95]
+datasets:
+  - config: configs/02protocols/datasets/camus_heart.yaml
+  - config: configs/02protocols/datasets/ChuacMSBench_vessel.yaml
+  - config: configs/02protocols/datasets/duke_DME_fluid_1.yaml
+  - config: configs/02protocols/datasets/duke_DME_fluid_2.yaml
+  - config: configs/02protocols/datasets/fives_vessel.yaml
+  - config: configs/02protocols/datasets/flare_organ_aorta.yaml
+  - config: configs/02protocols/datasets/flare_organ_duodenum.yaml
+  - config: configs/02protocols/datasets/flare_organ_esophagus.yaml
+  - config: configs/02protocols/datasets/flare_organ_gallbladder.yaml
+  - config: configs/02protocols/datasets/flare_organ_ivc.yaml
+  - config: configs/02protocols/datasets/flare_organ_lag.yaml
+  - config: configs/02protocols/datasets/flare_organ_left_kidney.yaml
+  - config: configs/02protocols/datasets/flare_organ_liver.yaml
+  - config: configs/02protocols/datasets/flare_organ_pancreas.yaml
+  - config: configs/02protocols/datasets/flare_organ_pet_left_kidney.yaml
+  - config: configs/02protocols/datasets/flare_organ_pet_liver.yaml
+  - config: configs/02protocols/datasets/flare_organ_pet_right_kidney.yaml
+  - config: configs/02protocols/datasets/flare_organ_pet_spleen.yaml
+  - config: configs/02protocols/datasets/flare_organ_rag.yaml
+  - config: configs/02protocols/datasets/flare_organ_right_kidney.yaml
+  - config: configs/02protocols/datasets/flare_organ_spleen.yaml
+  - config: configs/02protocols/datasets/flare_organ_stomach.yaml
+  - config: configs/02protocols/datasets/isic2017_bn_benign_nevus.yaml
+  - config: configs/02protocols/datasets/isic2017_mel_melanoma.yaml
+  - config: configs/02protocols/datasets/isic2017_sk_seborrheic_keratosis.yaml
+  - config: configs/02protocols/datasets/kvasir_polyp.yaml
+  - config: configs/02protocols/datasets/msd_brain_tumor_enhancing_tumor.yaml
+  - config: configs/02protocols/datasets/msd_brain_tumor_tumor_core.yaml
+  - config: configs/02protocols/datasets/msd_brain_tumor_whole_tumor.yaml
+  - config: configs/02protocols/datasets/msd_cardiac_heart.yaml
+  - config: configs/02protocols/datasets/msd_colon_colon_cancer.yaml
+  - config: configs/02protocols/datasets/msd_hippocampus_hippocampus.yaml
+  - config: configs/02protocols/datasets/msd_liver_liver.yaml
+  - config: configs/02protocols/datasets/msd_lung_cancer.yaml
+  - config: configs/02protocols/datasets/msd_pancrease_pancreas.yaml
+  - config: configs/02protocols/datasets/msd_pancrease_pancreas_cancer.yaml
+  - config: configs/02protocols/datasets/msd_prostate_peripheral_zone.yaml
+  - config: configs/02protocols/datasets/msd_prostate_transition_zone.yaml
+  - config: configs/02protocols/datasets/msd_prostate_whole_prostate.yaml
+  - config: configs/02protocols/datasets/msd_spleen_spleen.yaml
+  - config: configs/02protocols/datasets/PandentalMSBench_mandible.yaml
+  - config: configs/02protocols/datasets/psma_fdg_lesion_fdg_tumor.yaml
+  - config: configs/02protocols/datasets/psma_fdg_lesion_psma_tumor.yaml
+  - config: configs/02protocols/datasets/refuge_optic_cup.yaml
+  - config: configs/02protocols/datasets/refuge_optic_disc.yaml
+  - config: configs/02protocols/datasets/retouch_multiple_fluids.yaml
+  - config: configs/02protocols/datasets/shenzhen_lung.yaml
+  - config: configs/02protocols/datasets/word_adrenal.yaml
+  - config: configs/02protocols/datasets/word_bladder.yaml
+  - config: configs/02protocols/datasets/word_colon.yaml
+  - config: configs/02protocols/datasets/word_duodenum.yaml
+  - config: configs/02protocols/datasets/word_esophagus.yaml
+  - config: configs/02protocols/datasets/word_gallbladder.yaml
+  - config: configs/02protocols/datasets/word_head_of_femur_l.yaml
+  - config: configs/02protocols/datasets/word_head_of_femur_r.yaml
+  - config: configs/02protocols/datasets/word_intestine.yaml
+  - config: configs/02protocols/datasets/word_left_kidney.yaml
+  - config: configs/02protocols/datasets/word_liver.yaml
+  - config: configs/02protocols/datasets/word_pancreas.yaml
+  - config: configs/02protocols/datasets/word_rectum.yaml
+  - config: configs/02protocols/datasets/word_right_kidney.yaml
+  - config: configs/02protocols/datasets/word_spleen.yaml
+  - config: configs/02protocols/datasets/word_stomach.yaml

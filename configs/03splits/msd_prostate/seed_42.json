@@ -1,0 +1,57 @@
+{
+  "dataset": "msd_prostate",
+  "seed": 42,
+  "split_level": "patient_id",
+  "strategy": "patient_level_random",
+  "source_manifest": "canonical/manifests/msd_prostate.jsonl",
+  "source_manifest_hash": "",
+  "train_patients": [],
+  "val_patients": [],
+  "test_patients": [],
+  "support_pool_patients": [
+    "16",
+    "21",
+    "31",
+    "42",
+    "43"
+  ],
+  "query_pool_patients": [
+    "0",
+    "1",
+    "10",
+    "13",
+    "14",
+    "17",
+    "18",
+    "2",
+    "20",
+    "24",
+    "25",
+    "28",
+    "29",
+    "32",
+    "34",
+    "35",
+    "37",
+    "38",
+    "39",
+    "4",
+    "40",
+    "41",
+    "44",
+    "46",
+    "47",
+    "6",
+    "7"
+  ],
+  "excluded_patients": [],
+  "patient_id_source": "case_id",
+  "leakage_check": {
+    "passed": true,
+    "overlaps": [],
+    "pool_sizes": {
+      "support": 5,
+      "query": 27
+    }
+  }
+}

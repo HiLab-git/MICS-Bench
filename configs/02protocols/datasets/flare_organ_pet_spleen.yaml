@@ -1,0 +1,20 @@
+dataset: flare_organ_pet
+task: spleen
+schema: configs/01schemas/flare_organ_pet.yaml
+manifest: canonical/manifests/flare_organ_pet.jsonl
+target:
+  label_rule: label == 3
+  prediction_type: binary_region
+query_selection:
+  level: patient_id
+  split_role: query
+  slice_source: valid_slices
+  exclude_quality_flags:
+  - error
+support_selection:
+  level: patient_id
+  split_role: support
+  slice_source: valid_slices
+  exclude_quality_flags:
+  - error
+  - suspicious_foreground

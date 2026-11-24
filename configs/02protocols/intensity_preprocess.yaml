@@ -1,0 +1,47 @@
+# Supported dataset_name values from configs/01schemas/*.yaml:
+# PandentalMSBench, ChuacMSBench, camus, duke_DME, flare_organ,
+# flare_organ_pet, isic2017_bn, isic2017_mel, isic2017_sk, kvasir,
+# msd_brain_tumor, msd_cardiac, msd_colon, msd_hippocampus,
+# msd_liver, msd_lung, msd_pancrease, msd_prostate, msd_spleen,
+# psma_fdg_lesion_fdg, psma_fdg_lesion_psma, refuge, retouch,
+# shenzhen, word
+#
+# Rules use these exact names under `datasets:`. Unknown names fail validation
+# early, because dataset matching controls the intensity baseline.
+#
+# Legacy source: universal_icl/dataprep/raw_data2.yaml and raw_data4.yaml.
+# Active legacy preprocessing:
+# - CT: clip [-150, 350], then minmax to [0, 1]
+# - MR: percentile [1, 99], then minmax to [0, 1]
+# - PET nii.gz: percentile [1, 99], then minmax to [0, 1]
+# - xray/fundus/OCT/dermoscopy/ultrasound/endoscopy:
+#   clip [0, 255], then minmax to [0, 1]
+intensity_preprocess:
+  default:
+    id: global_minmax
+    mode: minmax
+    range: null
+  rules:
+    - id: legacy_ct_clip
+      mode: clip
+      range: [-150, 350]
+      modality: CT
+      datasets: [msd_lung, msd_liver, msd_colon, msd_spleen, msd_pancrease, word]
+    - id: legacy_mr_percentile
+      mode: percentile
+      range: [1, 99]
+      modality: MR
+      datasets: [msd_brain_tumor, msd_cardiac, msd_hippocampus, msd_prostate, flare_organ]
+    - id: legacy_pet_percentile
+      mode: percentile
+      range: [1, 99]
+      modality: pet
+      datasets: [psma_fdg_lesion_psma, psma_fdg_lesion_fdg, flare_organ_pet]
+    - id: legacy_2d_clip_0_255
+      mode: clip
+      range: [0, 255]
+      modality: [xray, fundus, OCT, dermoscopy, ultrasound, endoscopy]
+      datasets: [
+        shenzhen, PandentalMSBench, refuge, ChuacMSBench, retouch, duke_DME,
+        isic2017_sk, isic2017_mel, isic2017_bn, camus, kvasir
+      ]

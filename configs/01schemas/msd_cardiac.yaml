@@ -1,0 +1,35 @@
+quality_control:
+  large_foreground_ratio: 0.6
+  warning_foreground_ratio: 0.8
+  suspicious_foreground_ratio: 0.9
+  exclude_suspicious_foreground: false
+valid_slice:
+  axis: z
+  min_foreground_pixels: 100
+  combine: any
+derived_labels:
+  heart:
+    rule: label == 1
+modality: MR
+canonical:
+  image_format: nii.gz
+  label_format: nii.gz
+  label_dtype: uint8
+  do_resize: false
+  do_crop: false
+  image_root: canonical/images/msd_cardiac
+  label_root: canonical/labels/msd_cardiac
+  metadata_csv: canonical/metadata/msd_cardiac.csv
+  manifest_jsonl: canonical/manifests/msd_cardiac.jsonl
+valid_region:
+  min_foreground_pixels: 100
+  min_foreground_ratio: 0.0
+dataset_name: msd_cardiac
+canonical_labels:
+  0: background
+  1: heart
+label_mapping:
+  0: 0
+  1: 1
+dimension: 3D
+raw_schema: configs/00_raw_schema/msd_cardiac_raw.yaml

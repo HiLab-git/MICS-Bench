@@ -1,0 +1,20 @@
+dataset: psma_fdg_lesion_fdg
+task: tumor
+schema: configs/01schemas/psma_fdg_lesion_fdg.yaml
+manifest: canonical/manifests/psma_fdg_lesion_fdg.jsonl
+target:
+  label_rule: label == 1
+  prediction_type: binary_region
+query_selection:
+  level: patient_id
+  split_role: query
+  slice_source: valid_slices
+  exclude_quality_flags:
+  - error
+support_selection:
+  level: patient_id
+  split_role: support
+  slice_source: valid_slices
+  exclude_quality_flags:
+  - error
+  - suspicious_foreground

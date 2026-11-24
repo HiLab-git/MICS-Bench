@@ -1,0 +1,86 @@
+quality_control:
+  large_foreground_ratio: 0.6
+  warning_foreground_ratio: 0.8
+  suspicious_foreground_ratio: 0.9
+  exclude_suspicious_foreground: false
+valid_slice:
+  axis: z
+  min_foreground_pixels: 100
+  combine: any
+derived_labels:
+  liver:
+    rule: label == 1
+  right_kidney:
+    rule: label == 2
+  spleen:
+    rule: label == 3
+  pancreas:
+    rule: label == 4
+  aorta:
+    rule: label == 5
+  ivc:
+    rule: label == 6
+  rag:
+    rule: label == 7
+  lag:
+    rule: label == 8
+  gallbladder:
+    rule: label == 9
+  esophagus:
+    rule: label == 10
+  stomach:
+    rule: label == 11
+  duodenum:
+    rule: label == 12
+  left_kidney:
+    rule: label == 13
+schema_level: volume
+modality: MR
+canonical:
+  image_format: nii.gz
+  label_format: nii.gz
+  label_dtype: uint8
+  do_resize: false
+  do_crop: false
+  keep_affine: true
+  keep_native_spacing: true
+  image_root: canonical/images/flare_organ
+  label_root: canonical/labels/flare_organ
+  metadata_csv: canonical/metadata/flare_organ.csv
+  manifest_jsonl: canonical/manifests/flare_organ.jsonl
+valid_region:
+  min_foreground_pixels: 100
+  min_foreground_ratio: 0.0
+dataset_name: flare_organ
+canonical_labels:
+  0: background
+  1: liver
+  2: right_kidney
+  3: spleen
+  4: pancreas
+  5: aorta
+  6: ivc
+  7: rag
+  8: lag
+  9: gallbladder
+  10: esophagus
+  11: stomach
+  12: duodenum
+  13: left_kidney
+label_mapping:
+  0: 0
+  1: 1
+  2: 2
+  3: 3
+  4: 4
+  5: 5
+  6: 6
+  7: 7
+  8: 8
+  9: 9
+  10: 10
+  11: 11
+  12: 12
+  13: 13
+dimension: 3D
+raw_schema: configs/00_raw_schema/flare_organ_raw.yaml

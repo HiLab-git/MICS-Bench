@@ -1,0 +1,23 @@
+dataset: msd_prostate
+task: transition_zone
+schema: configs/01schemas/msd_prostate.yaml
+manifest: canonical/manifests/msd_prostate.jsonl
+target:
+  label_rule: label == 2
+  prediction_type: binary_region
+input_channels:
+  indices: [0, 1, 0]
+  names: [T2, ADC, T2]
+query_selection:
+  level: patient_id
+  split_role: query
+  slice_source: valid_slices
+  exclude_quality_flags:
+  - error
+support_selection:
+  level: patient_id
+  split_role: support
+  slice_source: valid_slices
+  exclude_quality_flags:
+  - error
+  - suspicious_foreground

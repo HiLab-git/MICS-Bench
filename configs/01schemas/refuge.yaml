@@ -1,0 +1,42 @@
+quality_control:
+  large_foreground_ratio: 0.6
+  warning_foreground_ratio: 0.8
+  suspicious_foreground_ratio: 0.9
+  exclude_suspicious_foreground: false
+valid_slice:
+  axis: z
+  min_foreground_pixels: 100
+  combine: any
+derived_labels:
+  optic_disc:
+    rule: label in [1, 2]
+  optic_cup:
+    rule: label == 2
+  optic_disc_rim:
+    rule: label == 1
+    
+modality: fundus
+canonical:
+  image_format: tif
+  label_format: tif
+  label_dtype: uint8
+  do_resize: false
+  do_crop: false
+  image_root: canonical/images/refuge
+  label_root: canonical/labels/refuge
+  metadata_csv: canonical/metadata/refuge.csv
+  manifest_jsonl: canonical/manifests/refuge.jsonl
+valid_region:
+  min_foreground_pixels: 100
+  min_foreground_ratio: 0.0
+dataset_name: refuge
+canonical_labels:
+  0: background
+  1: optic_disc_rim
+  2: optic_cup
+label_mapping:
+  0: 0
+  1: 1
+  2: 2
+dimension: 2D
+raw_schema: configs/00_raw_schema/refuge_raw.yaml

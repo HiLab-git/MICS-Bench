@@ -1,0 +1,18 @@
+experiment_name: stability_lung
+models: [dinov2]
+model:
+  task_head: tf_seg
+  device: cuda:0
+shots: [1]
+seeds: [42]
+support_pool_size: 5
+# Choose one file from configs/02protocols/runtime_transforms/:
+# Baseline: runtime_baseline.yaml
+# Query:   stability_q_scale_0_9.yaml, stability_q_scale_1_1.yaml, stability_q_shift.yaml
+# Support: stability_s_scale_0_9.yaml, stability_s_scale_1_1.yaml, stability_s_shift.yaml,
+#          stability_s_gamma_0_7.yaml, stability_s_gamma_1_5.yaml, stability_s_blur_1_0.yaml
+runtime_transform: configs/02protocols/runtime_transforms/stability_q_scale_0_9.yaml
+evaluation:
+  metrics: [dice, assd, hd95]
+datasets:
+  - config: configs/02protocols/datasets/shenzhen_lung.yaml

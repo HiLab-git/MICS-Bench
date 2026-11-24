@@ -1,0 +1,311 @@
+defaults:
+  torch_dtype: "float16"
+  trust_remote_code: false
+  has_cls_token: true
+  num_register_tokens: 0
+  has_distillation_token: false
+  vision_model_attr: null
+  loader: "transformers"
+  processor_class: null
+  path:
+    checkpoint_format: "auto"
+  category: "vfm"
+  family: "vit"
+  supported_for_icl: true
+
+vit_base_patch16:
+  # Source: https://huggingface.co/google/vit-base-patch16-224-in21k
+  model_id: "google/vit-base-patch16-224-in21k"
+  feature_dim: 768
+  patch_size: 16
+  image_size: 224
+  has_cls_token: true
+  model_class: "ViTModel"
+  processor_class: "ViTImageProcessor"
+  family: "vit"
+  path:
+    local_path: "vit-base-patch16-224-in21k"
+
+deit_base_patch16:
+  # Source: https://huggingface.co/facebook/deit-base-patch16-224
+  model_id: "facebook/deit-base-patch16-224"
+  feature_dim: 768
+  patch_size: 16
+  image_size: 224
+  has_distillation_token: false
+  has_cls_token: true
+  model_class: "ViTForImageClassification"
+  processor_class: "AutoImageProcessor"
+  family: "deit"
+  path:
+    local_path: "deit-base-patch16-224_modelscope"
+
+dino_vitb16:
+  # Source: https://huggingface.co/facebook/dino-vitb16
+  model_id: "facebook/dino-vitb16"
+  feature_dim: 768
+  patch_size: 16
+  image_size: 224
+  num_register_tokens: 0
+  has_cls_token: true
+  model_class: "ViTModel"
+  processor_class: "ViTImageProcessor"
+  family: "dinov1"
+  path:
+    local_path: "dino-vitb16"
+
+dinov2_base:
+  # Source: https://huggingface.co/facebook/dinov2-base
+  model_id: "facebook/dinov2-base"
+  feature_dim: 768
+  patch_size: 14
+  image_size: 518
+  num_register_tokens: 0
+  has_cls_token: true
+  model_class: "Dinov2Model"
+  processor_class: "AutoImageProcessor"
+  family: "dinov2"
+  path:
+    local_path: "dinov2_base"
+
+rad_dino_maira_2:
+  # Source: https://huggingface.co/microsoft/rad-dino-maira-2
+  model_id: "microsoft/rad-dino-maira-2"
+  feature_dim: 768
+  patch_size: 14
+  image_size: 518
+  num_register_tokens: 0
+  has_cls_token: true
+  model_class: "Dinov2Model"
+  processor_class: "AutoImageProcessor"
+  family: "raddino"
+  path:
+    local_path: "rad-dino-maira-2_modelscope"
+
+dinov3_base:
+  # Source: https://huggingface.co/facebook/dinov3-vitb16-pretrain-lvd1689m
+  model_id: "facebook/dinov3-base"
+  feature_dim: 768
+  patch_size: 16
+  image_size: 224
+  num_register_tokens: 4
+  family: "dinov3"
+  model_class: "DINOv3ViTModel"
+  processor_class: "DINOv3ViTImageProcessorFast"
+  path:
+    local_path: "dinov3-vitb16-pretrain-lvd1689m_modelscope"
+
+sam3:
+  # Source: https://huggingface.co/facebook/sam3
+  model_id: "facebook/sam3"
+  feature_dim: 256
+  patch_size: 14
+  image_size: 1008
+  has_cls_token: false
+  model_class: "Sam3Model"
+  processor_class: "Sam3Processor"
+  vision_model_attr: null
+  family: "sam3"
+  path:
+    local_path: "sam3"
+
+medsam3:
+  # Source: https://github.com/Joey-S-Liu/MedSAM3
+  model_id: "lal-Joey/MedSAM3_v1"
+  feature_dim: 256
+  patch_size: 14
+  image_size: 1008
+  has_cls_token: false
+  loader: "custom"
+  family: "medsam3"
+  path:
+    local_path: "medsam3/v1"
+    checkpoint_file: "best_lora_weights.pt"
+
+clip_vit_base_patch16:
+  # Source: https://huggingface.co/openai/clip-vit-base-patch16
+  model_id: "openai/clip-vit-base-patch16"
+  feature_dim: 768
+  patch_size: 16
+  image_size: 224
+  vision_model_attr: "vision_model"
+  model_class: "CLIPModel"
+  processor_class: "CLIPProcessor"
+  category: "vl"
+  family: "clip"
+  path:
+    local_path: "clip_vit_base_patch16"
+
+BiomedCLIP-PubMedBERT_256-vit_base_patch16_224:
+  # Source: https://huggingface.co/microsoft/BiomedCLIP-PubMedBERT_256-vit_base_patch16_224
+  model_id: "microsoft/BiomedCLIP-PubMedBERT_256-vit_base_patch16_224"
+  feature_dim: 512
+  patch_size: 16
+  image_size: 224
+  loader: "open_clip"
+  vision_model_attr: "vision_model"
+  model_class: "vit_base_patch16_224"
+  processor_class: "default"
+  category: "vl"
+  family: "biomedclip"
+  path:
+    local_path: "BiomedCLIP-PubMedBERT_256-vit_base_patch16_224_modelscope"
+
+siglip_so400m_patch14_384:
+  # Source: https://huggingface.co/google/siglip-so400m-patch14-384
+  model_id: "google/siglip-so400m-patch14-384"
+  feature_dim: 1152
+  patch_size: 14
+  image_size: 384
+  has_cls_token: false
+  model_class: "SiglipModel"
+  processor_class: "AutoProcessor"
+  vision_model_attr: "vision_model"
+  category: "vl"
+  family: "siglip"
+  path:
+    local_path: "siglip-so400m-patch14-384"
+
+siglip2_so400m_patch14_384:
+  # Source: https://huggingface.co/google/siglip2-so400m-patch14-384
+  model_id: "google/siglip2-so400m-patch14-384"
+  feature_dim: 1152
+  patch_size: 14
+  image_size: 384
+  has_cls_token: false
+  model_class: "SiglipModel"
+  processor_class: "AutoProcessor"
+  vision_model_attr: "vision_model"
+  category: "vl"
+  family: "siglip2"
+  path:
+    local_path: "siglip2-so400m-patch14-384_modelscope"
+
+medsiglip_448:
+  # Source: https://huggingface.co/google/medsiglip-448
+  model_id: "google/medsiglip-448"
+  feature_dim: 1152
+  patch_size: 16
+  image_size: 448
+  has_cls_token: false
+  model_class: "SiglipModel"
+  processor_class: "AutoProcessor"
+  vision_model_attr: "vision_model"
+  category: "vl"
+  family: "medsiglip"
+  path:
+    local_path: "medsiglip-448_modelscope"
+
+blip_base:
+  # Source: https://huggingface.co/Salesforce/blip-image-captioning-base
+  model_id: "Salesforce/blip-image-captioning-base"
+  feature_dim: 768
+  patch_size: 16
+  image_size: 384
+  has_cls_token: true
+  model_class: "BlipModel"
+  processor_class: "AutoProcessor"
+  vision_model_attr: "vision_model"
+  category: "vl"
+  family: "blip"
+  path:
+    local_path: "blip-image-captioning-base"
+
+blip2_opt_2_7b:
+  # Source: https://huggingface.co/Salesforce/blip2-opt-2.7b
+  model_id: "Salesforce/blip2-opt-2.7b"
+  feature_dim: 1408
+  patch_size: 14
+  image_size: 224
+  has_cls_token: true
+  model_class: "Blip2Model"
+  processor_class: "AutoProcessor"
+  vision_model_attr: "vision_model"
+  category: "vl"
+  family: "blip2"
+  path:
+    local_path: "blip2-opt-2.7b"
+
+sam_vit_b:
+  # Source: https://github.com/facebookresearch/segment-anything#model-checkpoints
+  model_id: "facebook/sam-vit-base"
+  feature_dim: 256
+  patch_size: 16
+  image_size: 1024
+  has_cls_token: false
+  loader: "custom"
+  family: "sam"
+  category: "vfm"
+  checkpoint_type: "full"
+  arch: "vit_b"
+  path:
+    local_path: "sam"
+    checkpoint_file: "sam_vit_b_01ec64.pth"
+
+medsam_vit_b:
+  # Source: https://github.com/bowang-lab/MedSAM
+  model_id: "bowang/medsam-vit-base"
+  feature_dim: 256
+  patch_size: 16
+  image_size: 1024
+  has_cls_token: false
+  loader: "custom"
+  family: "medsam"
+  category: "vfm"
+  checkpoint_type: "full"
+  arch: "vit_b"
+  path:
+    local_path: "medsamv1"
+    checkpoint_file: "medsam_vit_b.pth"
+
+sam2_hiera_b_plus:
+  # Source: https://huggingface.co/facebook/sam2.1-hiera-base-plus
+  model_id: "facebook/sam2.1-hiera-base-plus"
+  feature_dim: 256
+  patch_size: 32         # 1024 / 32 = 32, 匹配输出的 [1, 256, 32, 32]
+  image_size: 1024
+  has_cls_token: false
+  loader: "custom"
+  family: "sam2"  
+  category: "vfm"
+  path:
+    local_path: "sam2.1_base"
+    checkpoint_file: "sam2.1_hiera_base_plus.pt"
+    config_file: "configs/sam2.1_hiera_b+.yaml"
+
+medsam2:
+  # Source: https://huggingface.co/wanglab/MedSAM2
+  model_id: "bowang/medsam2"
+  feature_dim: 256
+  patch_size: 32
+  image_size: 1024
+  has_cls_token: false
+  loader: "custom"
+  family: "sam2"
+  category: "vfm"
+  path:
+    local_path: "medsamv2"
+    checkpoint_file: "MedSAM2_latest.pt"
+    config_file: "configs/sam2.1_hiera_t512.yaml"
+
+aliases:
+  vit: "vit_base_patch16"
+  deit: "deit_base_patch16"
+  dino: "dino_vitb16"
+  dinov2: "dinov2_base"
+  dinov3: "dinov3_base"
+  sam3: "sam3"
+  clip: "clip_vit_base_patch16"
+  biomedclip: "BiomedCLIP-PubMedBERT_256-vit_base_patch16_224"
+  siglip: "siglip_so400m_patch14_384"
+  siglip2: "siglip2_so400m_patch14_384"
+  medsiglip: "medsiglip_448"
+  raddino: "rad_dino_maira_2"
+  blip: "blip_base"
+  blip2: "blip2_opt_2_7b"
+
+  sam: "sam_vit_b"
+  medsam: "medsam_vit_b"
+
+  sam2: "sam2_hiera_b_plus"
+  medsam2: "medsam2"
