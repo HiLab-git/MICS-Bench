@@ -163,7 +163,7 @@ We thank the teams behind the 18 models evaluated in the prototype benchmark and
 | SAM 2.1 | [facebookresearch/sam2](https://github.com/facebookresearch/sam2) |
 | MedSAM2 | [bowang-lab/MedSAM2](https://github.com/bowang-lab/MedSAM2) |
 | SAM 3 | [facebookresearch/sam3](https://github.com/facebookresearch/sam3) |
-| MedSAM3 (additional backend) | [Joey-S-Liu/MedSAM3](https://github.com/Joey-S-Liu/MedSAM3) |
+| MedSAM3 | [Joey-S-Liu/MedSAM3](https://github.com/Joey-S-Liu/MedSAM3) |
 
 We also thank the maintainers of [PyTorch](https://github.com/pytorch/pytorch), [Transformers](https://github.com/huggingface/transformers), [OpenCLIP](https://github.com/mlfoundations/open_clip), and [SciPy](https://github.com/scipy/scipy). 
 
