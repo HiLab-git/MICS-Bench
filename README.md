@@ -31,7 +31,8 @@
 ## Overview
 
 <div align="center">
-  Figure 1. Overview of the MICS benchmark. (a) Distribution of segmentation targets. (b) Normalized intensity distributions across nine medical imaging modalities. (c) ROI ratio distributions of segmentation targets across the MICS benchmark. (d) Unified foundation-model-based in-context segmentation pipeline. (e) Cross-modality comparison of representative foundation-model backbones.<br>
+
+  Figure 1. Overview of the MICS benchmark. (a) **Number of subjects across segmentation targets**. (b) Normalized intensity distributions across nine medical imaging modalities. (c) ROI ratio distributions of segmentation targets across the MICS benchmark. (d) Unified foundation-model-based in-context segmentation pipeline. (e) Cross-modality comparison of representative foundation-model backbones.<br>
   <img src="./figures/main_figure.png" alt="MICS-Bench framework and evaluation overview" width="90%">
 </div>
 
