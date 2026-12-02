@@ -21,7 +21,7 @@
   <p><sup>*</sup> Corresponding author</p>
 </div>
 
-- MICS-Bench provides a unified framework for training-free evaluation of foundation models for medical in-context segmentation, covering 18 models across 9 medical imaging modalities.
+- MICS-Bench provides a unified framework for training-free evaluation of foundation models for medical in-context segmentation, covering 19 models across 9 medical imaging modalities.
 - `UnifiedFeatureExtractor` provides a unified interface for extracting visual features from 19 off-the-shelf foundation models, including models from the DINO, SAM, BLIP, CLIP, and SigLIP families.
 
 ## News
