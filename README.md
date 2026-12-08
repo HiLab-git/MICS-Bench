@@ -8,15 +8,14 @@
     <strong>Hanyu Jiang</strong><sup>3</sup>,
     <strong>Wenjun Liao</strong><sup>4</sup>,
     <strong>Shichuan Zhang</strong><sup>4</sup>,
-    <strong>Shaoting Zhang</strong><sup>2,5</sup>,
+    <strong>Shaoting Zhang</strong><sup>1,2</sup>,
     <strong>Guotai Wang</strong><sup>1,2,*</sup>
   </p>
   <p>
     <sup>1</sup> School of Mechanical and Electrical Engineering, University of Electronic Science and Technology of China, Chengdu, China<br>
     <sup>2</sup> Shanghai Artificial Intelligence Laboratory, Shanghai, China<br>
     <sup>3</sup> Department of Radiology, Functional and Molecular Imaging Key Laboratory of Sichuan Province, West China Hospital, Sichuan University, Chengdu, China<br>
-    <sup>4</sup> Department of Radiation Oncology, Sichuan Cancer Center, Radiation Oncology Key Laboratory of Sichuan Province, Sichuan Clinical Research Center for Cancer, Sichuan Cancer Hospital and Institute, University of Electronic Science and Technology of China, Chengdu, China<br>
-    <sup>5</sup> Qing Yuan Research Institute, Shanghai Jiao Tong University, Shanghai, China
+    <sup>4</sup> Department of Radiation Oncology, Sichuan Cancer Center, Radiation Oncology Key Laboratory of Sichuan Province, Sichuan Clinical Research Center for Cancer, Sichuan Cancer Hospital and Institute, University of Electronic Science and Technology of China, Chengdu, China
   </p>
   <p><sup>*</sup> Corresponding author</p>
 </div>
