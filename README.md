@@ -1,5 +1,7 @@
 # MICS-Bench: A Benchmark of Foundation Models for Medical In-Context Segmentation
 
+[![arXiv](https://img.shields.io/badge/arXiv-2612.13165-b31b1b.svg)](https://arxiv.org/abs/2612.13165)
+
 <div align="center">
   <p>
     <strong>Huamin Wang</strong><sup>1,2</sup>,
