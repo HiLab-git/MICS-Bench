@@ -27,6 +27,7 @@
 
 ## News
 
+- 2026.12.9:  MICS-Bench is now available on [arXiv](https://arxiv.org/abs/2612.13165).
 - 2026.11.27: Release MICS-Bench official code.
 
 ## Overview
