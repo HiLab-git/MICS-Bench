@@ -198,7 +198,9 @@ If you find this code useful, please reference in your paper:
 @article{wang2026micsbench,
   author  = {Huamin Wang and Rongzhao Zhang and Jie Xu and Hanyu Jiang and Wenjun Liao and Shichuan Zhang and Shaoting Zhang and Guotai Wang},
   title   = {{MICS-Bench}: A Benchmark of Foundation Models for Medical In-Context Segmentation},
-  journal = {arXiv},
-  year    = {2026}
+  journal = {arXiv preprint arXiv:2612.13165},
+  year    = {2026},
+  doi     = {10.48550/arXiv.2612.13165},
+  url     = {https://arxiv.org/abs/2612.13165}
 }
 ```
